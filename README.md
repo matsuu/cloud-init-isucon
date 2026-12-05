@@ -17,6 +17,8 @@ Apple Silicon(aarch64)にも対応しているため、[Multipass](https://multi
   * [ISUCON12本選](https://github.com/matsuu/cloud-init-isucon/tree/main/isucon12f)
   * [ISUCON13](https://github.com/matsuu/cloud-init-isucon/tree/main/isucon13)
   * [ISUCON14](https://github.com/matsuu/cloud-init-isucon/tree/main/isucon14)
+  * [ISUCON2026 Docker](https://github.com/matsuu/cloud-init-isucon/tree/main/isucon2026-docker)
+  * [ISUCON2026 standalone](https://github.com/matsuu/cloud-init-isucon/tree/main/isucon2026-standalone)
 * 非公式
   * [Pixiv社内ISUCON2016](https://github.com/matsuu/cloud-init-isucon/tree/main/private-isu)
   * [ISUCON11事前講習](https://github.com/matsuu/cloud-init-isucon/tree/main/isucon11-prior)
@@ -69,6 +71,12 @@ AWSはユーザーデータにcloud-initを渡すことができます。
 
   # isucon14の場合
   orbctl create -u isucon -c isucon14/isucon14.cfg ubuntu:noble isucon14
+
+  # isucon2026 Docker版の場合
+  orbctl create -u isucon -c isucon2026-docker/isucon2026-docker.cfg ubuntu:noble isucon2026-docker
+
+  # isucon2026 standaloneの場合
+  orbctl create -u isucon -c isucon2026-standalone/isucon2026-standalone.cfg ubuntu:noble isucon2026-standalone
   ```
 * orbでログインできます。ログイン後はcdを実行してホームディレクトリに移動してください
   ```sh
@@ -114,6 +122,12 @@ AWSはユーザーデータにcloud-initを渡すことができます。
 
   # isucon14の場合
   multipass launch --name isucon14 --cpus 2 --disk 20G --memory 4G --timeout 86400 --cloud-init isucon14/isucon14.cfg 24.04
+
+  # isucon2026 Docker版の場合
+  multipass launch --name isucon2026-docker --cpus 4 --disk 30G --memory 8G --timeout 86400 --cloud-init isucon2026-docker/isucon2026-docker.cfg 24.04
+
+  # isucon2026 standaloneの場合
+  multipass launch --name isucon2026-standalone --cpus 4 --disk 30G --memory 8G --timeout 86400 --cloud-init isucon2026-standalone/isucon2026-standalone.cfg 24.04
   ```
   * cpus, disk, memoryは必要に応じて増減させてください
   * 末尾の `20.04` や `22.04` や `24.04` はUbuntuのバージョンです
